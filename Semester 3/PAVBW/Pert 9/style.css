@@ -1,0 +1,13 @@
+h1 {
+    color: steelblue;
+    font-family: Tahoma, Geneva, Verdana, sans-serif;
+    font-variant: small-caps;
+    font-weight: bold;
+    font-size: 300%;
+    text-decoration: underline wavy;
+}
+
+p {
+    font-family: Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+}

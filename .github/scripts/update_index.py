@@ -26,7 +26,7 @@ def build_semester3_table(sem3_dir: Path) -> str:
         code = course.name
         full_name = COURSE_NAMES.get(code, code)
         items = sorted(
-            [item.name for item in course.iterdir() if not item.name.startswith(".")],
+            [item.name for item in course.iterdir() if item.is_dir() and not item.name.startswith(".")],
             key=str.lower,
         )
         items_str = ", ".join(f"`{item}`" for item in items) if items else "_Belum ada isi_"
