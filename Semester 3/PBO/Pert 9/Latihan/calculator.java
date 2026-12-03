@@ -2,7 +2,7 @@ import java.awt.geom.CubicCurve2D.Double;
 
 class calculator implements operation {
 
-    private double panjang, lebar, sisi;
+    private double panjang, lebar;
 
    calculator() {
 
