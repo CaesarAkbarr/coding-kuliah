@@ -32,7 +32,7 @@
 | Mata Kuliah | Kode | Daftar Pertemuan & Proyek |
 | :--- | :---: | :--- |
 | Pemrograman Aplikasi Visual Berbasis Web | `PAVBW` | `Pert 1`, `Pert 2`, `Pert 3`, `Pert 4`, `Pert 5`, `Pert 6`, `Pert 8`, `Pert 9`, `UTS` |
-| Pemrograman Berorientasi Objek | `PBO` | `Materi Asdos PBO`, `Pert 1`, `Pert 2`, `Pert 3`, `Pert 4 Quiz`, `Pert 5`, `Pert 6`, `Pert 7`, `Pert 8`, `Pert 9`, `UTS` |
+| Pemrograman Berorientasi Objek | `PBO` | `Materi Asdos PBO`, `Pert 1`, `Pert 10`, `Pert 2`, `Pert 3`, `Pert 4 Quiz`, `Pert 5`, `Pert 6`, `Pert 7`, `Pert 8`, `Pert 9`, `UTS` |
 | Pemrograman Web Praktikum | `PWP` | `Pert 3`, `Pert 4`, `Pert 5`, `Pert 6`, `Pert 7 Responsi`, `Pert 8` |
 | Rekayasa Perangkat Lunak | `RPL` | `Tugas Git` |
 | Sistem Operasi | `SO` | `Pert 5`, `Pert 6` |
