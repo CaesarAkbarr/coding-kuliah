@@ -1,12 +1,12 @@
 public class TransaksiServis {
     private String noAntrean;
     private String namaPelanggan;
-    private int jenisServis;
+    private String jenisServis;
     private double biayaDasar;
     private boolean isMember;
     private double totalBayar;
 
-    public TransaksiServis(String noAntrean, String namaPelanggan, int jenisServis, boolean isMember) {
+    public TransaksiServis(String noAntrean, String namaPelanggan, String jenisServis, boolean isMember) {
         this.noAntrean = noAntrean;
         this.namaPelanggan = namaPelanggan;
         this.jenisServis = jenisServis;
@@ -14,11 +14,11 @@ public class TransaksiServis {
     }
 
     public void hitungBiaya() {
-        if (jenisServis == 1) {
+        if (jenisServis.equalsIgnoreCase("Ringan")) {
             biayaDasar = 50000;
-        } else if (jenisServis == 2) {
+        } else if (jenisServis.equalsIgnoreCase("Lengkap")) {
             biayaDasar = 120000;
-        } else if (jenisServis == 3) {
+        } else if (jenisServis.equalsIgnoreCase("Ganti Oli")) {
             biayaDasar = 45000;
         } else {
             biayaDasar = 0;
