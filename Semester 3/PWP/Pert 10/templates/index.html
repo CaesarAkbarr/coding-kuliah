@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Penggajian</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<main id="view-auth" class="auth" hidden>
+  <section class="auth-aside">
+    <p class="aside-kicker">Buku Besar Gaji</p>
+    <h1 class="aside-title">Sistem<br>Penggajian</h1>
+    <div class="aside-ledger">
+      <div><span>Gaji pokok</span><i></i><span id="aside-pokok" class="num">Rp 0</span></div>
+      <div><span>Tunjangan</span><i></i><span id="aside-tunjangan" class="num">Rp 0</span></div>
+      <div class="total"><span>Total</span><i></i><span id="aside-total" class="num">Rp 0</span></div>
+      <p id="aside-ledger-status" class="aside-ledger-status">Masuk untuk melihat ringkasan gaji akun Anda.</p>
+    </div>
+    <p class="aside-note">Catat karyawan, hitung total gaji, cetak slip PDF.</p>
+  </section>
+
+  <section class="auth-panel">
+    <h2 class="auth-heading">Masuk ke akun</h2>
+    <div class="tabs" role="tablist" aria-label="Pilih form">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Masuk</button>
+      <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="form-register">Daftar</button>
+    </div>
+
+    <p id="auth-notice" class="notice" role="status" hidden></p>
+
+    <form id="form-login" class="form" novalidate>
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" autocomplete="username" maxlength="80">
+        <p class="field-error" data-error-for="username"></p>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password">
+        <p class="field-error" data-error-for="password"></p>
+      </div>
+      <p class="form-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+    </form>
+
+    <form id="form-register" class="form" novalidate hidden>
+      <div class="field">
+        <label for="reg-username">Username</label>
+        <input id="reg-username" name="username" autocomplete="username" maxlength="80">
+        <p class="field-error" data-error-for="username"></p>
+      </div>
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <input id="reg-password" name="password" type="password" autocomplete="new-password">
+        <p class="hint">Minimal 6 karakter.</p>
+        <p class="field-error" data-error-for="password"></p>
+      </div>
+      <div class="field">
+        <label for="reg-password2">Ulangi password</label>
+        <input id="reg-password2" name="password2" type="password" autocomplete="new-password">
+        <p class="field-error" data-error-for="password2"></p>
+      </div>
+      <p class="form-error" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">Buat akun</button>
+    </form>
+  </section>
+</main>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="view-app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Sistem Penggajian</span>
+    </div>
+    <button id="btn-logout" class="btn btn-quiet" type="button">Keluar</button>
+  </header>
+
+  <main class="page">
+    <section class="summary" aria-label="Ringkasan penggajian">
+      <div class="figure">
+        <span class="figure-label">Total karyawan</span>
+        <strong class="figure-value num" id="sum-count">-</strong>
+      </div>
+      <div class="figure">
+        <span class="figure-label">Total gaji pokok</span>
+        <strong class="figure-value num" id="sum-pokok">-</strong>
+      </div>
+      <div class="figure">
+        <span class="figure-label">Total tunjangan</span>
+        <strong class="figure-value num" id="sum-tunjangan">-</strong>
+      </div>
+      <div class="figure figure-main">
+        <span class="figure-label">Total penggajian</span>
+        <strong class="figure-value num" id="sum-total">-</strong>
+      </div>
+    </section>
+
+    <section class="ledger" aria-label="Daftar karyawan">
+      <div class="toolbar">
+        <div class="search">
+          <label for="search" class="sr-only">Cari karyawan</label>
+          <input id="search" type="search" placeholder="Cari NIP, nama, atau jabatan" autocomplete="off">
+        </div>
+        <p id="result-meta" class="meta" aria-live="polite"></p>
+        <button id="btn-add" class="btn btn-primary" type="button">Tambah karyawan</button>
+      </div>
+
+      <div id="state-box" class="state" hidden></div>
+
+      <div id="table-wrap" class="table-wrap" hidden>
+        <table class="grid">
+          <thead>
+            <tr>
+              <th scope="col">NIP</th>
+              <th scope="col">Nama</th>
+              <th scope="col">Jabatan</th>
+              <th scope="col" class="r">Gaji Pokok</th>
+              <th scope="col" class="r">Tunjangan</th>
+              <th scope="col" class="r">Total Gaji</th>
+              <th scope="col" class="actions-h"><span class="sr-only">Aksi</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ DIALOGS ============ -->
+<dialog id="dlg-form" class="dlg" aria-labelledby="dlg-form-title">
+  <form id="form-karyawan" novalidate>
+    <header class="dlg-head">
+      <h2 id="dlg-form-title">Tambah karyawan</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Tutup">&times;</button>
+    </header>
+    <div class="dlg-body">
+      <div class="two">
+        <div class="field">
+          <label for="k-nip">NIP</label>
+          <input id="k-nip" name="nip" maxlength="20" autocomplete="off">
+          <p class="field-error" data-error-for="nip"></p>
+        </div>
+        <div class="field">
+          <label for="k-jabatan">Jabatan</label>
+          <input id="k-jabatan" name="jabatan" maxlength="100" autocomplete="off">
+          <p class="field-error" data-error-for="jabatan"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="k-nama">Nama lengkap</label>
+        <input id="k-nama" name="nama" maxlength="120" autocomplete="off">
+        <p class="field-error" data-error-for="nama"></p>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="k-gaji">Gaji pokok (Rp)</label>
+          <input id="k-gaji" name="gaji_pokok" inputmode="numeric" autocomplete="off" class="num">
+          <p class="field-error" data-error-for="gaji_pokok"></p>
+        </div>
+        <div class="field">
+          <label for="k-tunj">Tunjangan (Rp)</label>
+          <input id="k-tunj" name="tunjangan" inputmode="numeric" autocomplete="off" class="num" placeholder="0">
+          <p class="field-error" data-error-for="tunjangan"></p>
+        </div>
+      </div>
+      <p class="calc">Total gaji <strong class="num" id="k-total">Rp 0</strong></p>
+      <p class="form-error" role="alert"></p>
+    </div>
+    <footer class="dlg-foot">
+      <button type="button" class="btn btn-quiet" data-close>Batal</button>
+      <button type="submit" class="btn btn-primary" id="k-submit">Simpan</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlg-confirm" class="dlg dlg-small" aria-labelledby="dlg-confirm-title">
+  <div class="dlg-head">
+    <h2 id="dlg-confirm-title">Hapus karyawan?</h2>
+  </div>
+  <div class="dlg-body">
+    <p id="confirm-text"></p>
+    <p class="form-error" role="alert" id="confirm-error"></p>
+  </div>
+  <footer class="dlg-foot">
+    <button type="button" class="btn btn-quiet" data-close>Batal</button>
+    <button type="button" class="btn btn-danger" id="confirm-ok">Hapus</button>
+  </footer>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
