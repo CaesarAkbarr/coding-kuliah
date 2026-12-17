@@ -1,7 +1,10 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, Response, render_template
 from flask_sqlalchemy import SQLAlchemy
+from fpdf import FPDF
+from fpdf.enums import XPos, YPos
 import jwt
 import datetime
+import re
 from functools import wraps
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -50,6 +53,31 @@ def token_required(f):
             return jsonify({'message': 'token tidak valid'}), 401
         return f(current_user, *args, **kwargs)
     return decorated
+
+
+@app.route('/', methods=['GET'])
+def index():
+    return render_template('index.html')
+
+
+@app.route('/api', methods=['GET'])
+def api_index():
+    return jsonify({
+        'api': 'Sistem Penggajian API',
+        'status': 'ok',
+        'endpoints': [
+            'GET /',
+            'GET /api',
+            'POST /register',
+            'POST /login',
+            'GET /karyawan',
+            'POST /karyawan',
+            'GET /karyawan/<id>',
+            'PUT /karyawan/<id>',
+            'DELETE /karyawan/<id>',
+            'GET /karyawan/<id>/slip'
+        ]
+    }), 200
 
 
 @app.route('/register', methods=['POST'])
@@ -162,6 +190,66 @@ def delete_karyawan(current_user, karyawan_id):
     db.session.delete(k)
     db.session.commit()
     return jsonify({'message': 'karyawan dihapus'})
+
+
+def _pdf_safe(value):
+    return str(value).encode('latin-1', 'replace').decode('latin-1')
+
+
+def _rupiah(amount):
+    return f"Rp {int(amount):,}".replace(',', '.')
+
+
+@app.route('/karyawan/<int:karyawan_id>/slip', methods=['GET'])
+@token_required
+def get_karyawan_slip(current_user, karyawan_id):
+    k = Karyawan.query.filter_by(id=karyawan_id, user_id=current_user.id).first()
+    if not k:
+        return jsonify({'message': 'karyawan tidak ditemukan'}), 404
+
+    tanggal_cetak = datetime.date.today().strftime('%Y-%m-%d')
+
+    pdf = FPDF()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_page()
+
+    pdf.set_font('Helvetica', 'B', 16)
+    pdf.cell(0, 10, 'SLIP GAJI KARYAWAN', align='C', new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_font('Helvetica', '', 10)
+    pdf.cell(0, 6, f'Tanggal Cetak: {tanggal_cetak}', align='C', new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.ln(4)
+    pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+    pdf.ln(6)
+
+    pdf.set_font('Helvetica', 'B', 11)
+    pdf.cell(0, 8, 'Data Karyawan', new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_font('Helvetica', '', 11)
+    for label, val in (('NIP', k.nip), ('Nama', k.nama), ('Jabatan', k.jabatan)):
+        pdf.cell(50, 8, label, new_x=XPos.RIGHT, new_y=YPos.TOP)
+        pdf.cell(0, 8, f': {_pdf_safe(val)}', new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+    pdf.ln(4)
+    pdf.set_font('Helvetica', 'B', 11)
+    pdf.cell(0, 8, 'Rincian Gaji', new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.set_font('Helvetica', '', 11)
+    for label, amount in (('Gaji Pokok', k.gaji_pokok), ('Tunjangan', k.tunjangan)):
+        pdf.cell(110, 8, label, new_x=XPos.RIGHT, new_y=YPos.TOP)
+        pdf.cell(0, 8, _rupiah(amount), align='R', new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+    pdf.ln(2)
+    pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+    pdf.ln(2)
+    pdf.set_font('Helvetica', 'B', 12)
+    pdf.cell(110, 10, 'Total Gaji', new_x=XPos.RIGHT, new_y=YPos.TOP)
+    pdf.cell(0, 10, _rupiah(k.total_gaji), align='R', new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+
+    pdf_bytes = bytes(pdf.output())
+    safe_nip = re.sub(r'[^A-Za-z0-9_-]', '_', str(k.nip or karyawan_id)).strip('_') or str(karyawan_id)
+    return Response(
+        pdf_bytes,
+        mimetype='application/pdf',
+        headers={'Content-Disposition': f'attachment; filename="slip_gaji_{safe_nip}.pdf"'}
+    )
 
 
 with app.app_context():
