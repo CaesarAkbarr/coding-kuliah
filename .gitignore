@@ -31,3 +31,6 @@ env/
 *.ear
 target/
 bin/
+
+# Database
+*.db
