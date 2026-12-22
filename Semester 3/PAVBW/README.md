@@ -14,6 +14,7 @@ Weekly HTML5 and CSS3 practical exercises and midterm project for web visual app
 | [`Pert 6/`](Pert%206/) | Semantic HTML5, multimedia & embeds | `index.html`, `info.html`, `daftar.html`, `pert6.html`, `asset/` |
 | [`Pert 8/`](Pert%208/) | External CSS styling | `index.html`, `style.css` |
 | [`Pert 9/`](Pert%209/) | CSS typography & text decoration | `index.html`, `style.css` |
+| [`Pert 11/`](Pert%2011/) | JavaScript DOM basics, simple BMI calculator & polished archive | `index.html`, `script.js`, `tugas/`, `tugas_ai/` |
 | [`UTS/`](UTS/) | Midterm Project: Blood Donation Information Portal | `index.html`, `info.html`, `daftar.html`, `asset/` |
 
 ## How to Run

@@ -5,6 +5,7 @@
 	--text: #f8fafc;
 	--muted: #94a3b8;
 	--accent: #38bdf8;
+	--pomodoro: #fb7185;
 	color-scheme: dark;
 }
 
@@ -99,13 +100,18 @@ input::placeholder {
 	color: #64748b;
 }
 
-#submit {
+input:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+#submit,
+.tombol-utama,
+.tombol-kedua {
 	height: 46px;
 	padding: 0 20px;
 	font: inherit;
 	font-weight: 700;
-	color: var(--bg);
-	background: var(--accent);
 	border: 0;
 	border-radius: 10px;
 	cursor: pointer;
@@ -113,8 +119,32 @@ input::placeholder {
 	transition: background 0.2s;
 }
 
+#submit {
+	color: var(--bg);
+	background: var(--accent);
+}
+
 #submit:hover {
 	background: #7dd3fc;
+}
+
+.tombol-utama {
+	color: var(--bg);
+	background: var(--pomodoro);
+}
+
+.tombol-utama:hover {
+	background: #fda4af;
+}
+
+.tombol-kedua {
+	color: var(--text);
+	background: transparent;
+	border: 1px solid var(--border);
+}
+
+.tombol-kedua:hover {
+	background: rgb(255 255 255 / 0.06);
 }
 
 h2 {
@@ -179,6 +209,43 @@ tbody tr:not(.kosong):hover {
 	color: var(--muted);
 }
 
+.pomodoro {
+	margin-top: 28px;
+	padding: 20px;
+	text-align: center;
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+}
+
+.pomodoro h2 {
+	margin: 0 0 12px;
+}
+
+#pomodoroTampil {
+	display: block;
+	font-size: clamp(2.5rem, 10vw, 3.5rem);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 2px;
+	line-height: 1.1;
+	color: var(--pomodoro);
+}
+
+.pomodoro-kontrol {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+.pomodoro-kontrol .field {
+	width: 140px;
+	text-align: left;
+}
+
 @media (max-width: 600px) {
 	body {
 		padding: 16px;
@@ -194,5 +261,14 @@ tbody tr:not(.kosong):hover {
 
 	#submit {
 		width: 100%;
+	}
+
+	.pomodoro-kontrol .field {
+		width: 100%;
+	}
+
+	.tombol-utama,
+	.tombol-kedua {
+		flex: 1;
 	}
 }

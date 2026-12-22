@@ -44,6 +44,19 @@
 				</tbody>
 			</table>
 		</div>
+
+		<section class="pomodoro" aria-labelledby="judulPomodoro">
+			<h2 id="judulPomodoro">Pomodoro</h2>
+			<time id="pomodoroTampil">25:00</time>
+			<div class="pomodoro-kontrol">
+				<div class="field">
+					<label for="iPomodoro">Durasi (menit)</label>
+					<input type="number" id="iPomodoro" value="25" min="1" max="180" step="1" inputmode="numeric">
+				</div>
+				<button type="button" id="pomodoroToggle" class="tombol-utama">Mulai</button>
+				<button type="button" id="pomodoroReset" class="tombol-kedua">Reset</button>
+			</div>
+		</section>
 	</main>
 
 	<script src="app.js"></script>
