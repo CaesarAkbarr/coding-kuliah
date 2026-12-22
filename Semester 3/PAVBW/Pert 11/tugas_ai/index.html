@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Kalkulator BMI (Body Mass Index) untuk menghitung indeks massa tubuh, kategori berat badan, berat badan ideal, dan tips kesehatan.">
+	<title>BMI Care — Kalkulator Body Mass Index</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="page-shell">
+		<header class="site-header">
+			<div class="brand" aria-label="BMI Care">
+				<span class="brand-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+						<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+						<path d="M3.5 12h4l2-3 3 6 2-3h5.5"/>
+					</svg>
+				</span>
+				<span class="brand-name">BMI<span>Care</span></span>
+			</div>
+			<span class="header-pill">Kalkulator Kesehatan</span>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="hero-copy">
+					<span class="eyebrow">Body Mass Index</span>
+					<h1>Kenali tubuhmu, mulai dari <em>angka yang tepat.</em></h1>
+					<p>Body Mass Index (BMI) membantu melihat apakah berat badanmu sudah seimbang dengan tinggi badan. Isi data di bawah, lalu lihat hasil dan tipsnya dalam sekejap.</p>
+				</div>
+
+				<div class="hero-visual" aria-hidden="true">
+					<div class="hero-blob"></div>
+					<div class="formula-card">
+						<span class="formula-tag">Rumus BMI</span>
+						<div class="formula-equation">
+							<span>BMI</span> = <span class="formula-fraction"><span>kg</span><span>m²</span></span>
+						</div>
+						<p>Body Mass Index</p>
+					</div>
+					<span class="float-chip chip-top">18,5 – 24,9 ideal</span>
+					<span class="float-chip chip-bottom">Cek dalam 1 menit</span>
+				</div>
+			</section>
+
+			<section class="calculator" aria-label="Kalkulator BMI">
+				<article class="card form-card">
+					<div class="card-heading">
+						<span class="step-badge" aria-hidden="true">01</span>
+						<div>
+							<h2>Lengkapi Data Diri</h2>
+							<p>Semua kolom wajib diisi agar hasil perhitungan akurat.</p>
+						</div>
+					</div>
+
+					<form id="bmi-form" novalidate>
+						<div class="field">
+							<label for="nama">Nama lengkap</label>
+							<input class="text-input" type="text" id="nama" name="nama" placeholder="Contoh: Caesar Akbar" maxlength="50" autocomplete="name" aria-describedby="nama-error" required>
+							<p class="error-message" id="nama-error" aria-live="polite"></p>
+						</div>
+
+						<fieldset class="field">
+							<legend>Jenis kelamin</legend>
+							<div class="gender-options">
+								<label class="gender-option">
+									<input type="radio" id="gender-laki" name="gender" value="Laki-laki" aria-describedby="gender-error" required>
+									<span>
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+											<circle cx="10" cy="14" r="5"/>
+											<path d="m14 10 6-6"/>
+											<path d="M15 4h5v5"/>
+										</svg>
+										Laki-laki
+									</span>
+								</label>
+								<label class="gender-option">
+									<input type="radio" id="gender-perempuan" name="gender" value="Perempuan" aria-describedby="gender-error" required>
+									<span>
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+											<circle cx="12" cy="9" r="5"/>
+											<path d="M12 14v7"/>
+											<path d="M9 18h6"/>
+										</svg>
+										Perempuan
+									</span>
+								</label>
+							</div>
+							<p class="error-message" id="gender-error" aria-live="polite"></p>
+						</fieldset>
+
+						<div class="field-row">
+							<div class="field">
+								<label for="usia">Usia <span class="unit-hint">(tahun)</span></label>
+								<input class="text-input" type="number" id="usia" name="usia" placeholder="Contoh: 20" min="10" max="120" step="1" inputmode="numeric" aria-describedby="usia-error" required>
+								<p class="error-message" id="usia-error" aria-live="polite"></p>
+							</div>
+
+							<div class="field">
+								<label for="berat">Berat badan <span class="unit-hint">(kg)</span></label>
+								<div class="input-wrap">
+									<input class="text-input" type="number" id="berat" name="berat" placeholder="Contoh: 60" min="20" max="300" step="0.1" inputmode="decimal" aria-describedby="berat-error" required>
+									<span class="input-unit" aria-hidden="true">kg</span>
+								</div>
+								<p class="error-message" id="berat-error" aria-live="polite"></p>
+							</div>
+						</div>
+
+						<div class="field">
+							<label for="tinggi">Tinggi badan <span class="unit-hint">(cm)</span></label>
+							<div class="input-wrap">
+								<input class="text-input" type="number" id="tinggi" name="tinggi" placeholder="Contoh: 170" min="100" max="250" step="0.1" inputmode="decimal" aria-describedby="tinggi-error" required>
+								<span class="input-unit" aria-hidden="true">cm</span>
+							</div>
+							<p class="error-message" id="tinggi-error" aria-live="polite"></p>
+						</div>
+
+						<div class="form-actions">
+							<button class="btn btn-primary" type="submit">
+								Hitung BMI
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+									<path d="M5 12h14"/>
+									<path d="m13 6 6 6-6 6"/>
+								</svg>
+							</button>
+							<button class="btn btn-ghost" type="reset">Reset</button>
+						</div>
+
+						<p class="privacy-note">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+								<rect x="4" y="10" width="16" height="11" rx="3"/>
+								<path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+							</svg>
+							<span>Data hanya diproses di browser ini dan tidak dikirim ke mana pun.</span>
+						</p>
+					</form>
+				</article>
+
+				<aside class="card result-card" id="result-card" aria-label="Hasil perhitungan BMI">
+					<div class="result-placeholder" id="result-placeholder">
+						<div class="placeholder-visual" aria-hidden="true">
+							<div class="placeholder-ring"></div>
+							<div class="placeholder-core">
+								<strong>BMI</strong>
+								<span>Health</span>
+							</div>
+						</div>
+						<p class="result-kicker">Hasil Perhitungan</p>
+						<h2>Hasilmu akan muncul di sini</h2>
+						<p class="placeholder-text">Isi data di formulir, lalu tekan tombol <strong>Hitung BMI</strong> untuk melihat skor BMI, kategori, berat badan ideal, dan tips untukmu.</p>
+						<ol class="preview-list">
+							<li><span>01</span>Isi data diri</li>
+							<li><span>02</span>Tekan tombol hitung</li>
+							<li><span>03</span>Baca hasil dan tips</li>
+						</ol>
+					</div>
+
+					<div class="result-content" id="result-content" hidden>
+						<div class="result-top">
+							<p class="result-kicker">Hasil Perhitungan</p>
+							<p class="result-user" id="result-user">—</p>
+						</div>
+
+						<div class="score-row">
+							<div>
+								<span class="score-label">BMI Anda</span>
+								<div class="score-number">
+									<strong id="bmi-value">0,0</strong>
+									<span>kg/m²</span>
+								</div>
+							</div>
+							<span class="category-badge" id="bmi-category">Normal</span>
+						</div>
+
+						<p class="category-summary" id="bmi-summary"></p>
+
+						<div class="gauge" aria-hidden="true">
+							<div class="gauge-track">
+								<span class="gauge-under"></span>
+								<span class="gauge-normal"></span>
+								<span class="gauge-over"></span>
+								<span class="gauge-obese"></span>
+							</div>
+							<div class="gauge-marker" id="gauge-marker"></div>
+							<div class="gauge-scale">
+								<span>15</span>
+								<span class="scale-185">18,5</span>
+								<span class="scale-25">25</span>
+								<span class="scale-30">30</span>
+								<span>40</span>
+							</div>
+						</div>
+
+						<div class="result-meta">
+							<div class="meta-item">
+								<span>Berat badan ideal</span>
+								<strong id="ideal-weight">—</strong>
+							</div>
+							<div class="meta-item">
+								<span>Rentang BMI sehat</span>
+								<strong>18,5 – 24,9</strong>
+							</div>
+						</div>
+
+						<div class="result-tip">
+							<span class="tip-icon" aria-hidden="true">i</span>
+							<p id="bmi-tip"></p>
+						</div>
+
+						<p class="result-disclaimer">Hasil ini merupakan skrining awal dan bukan diagnosis medis. Konsultasikan dengan dokter atau ahli gizi untuk penilaian yang lebih menyeluruh.</p>
+					</div>
+				</aside>
+			</section>
+
+			<section class="info-grid" aria-label="Informasi seputar BMI">
+				<article class="info-card">
+					<span class="info-label">Rumus</span>
+					<h3>Cara menghitung BMI</h3>
+					<div class="formula" aria-label="BMI sama dengan berat badan dalam kilogram dibagi tinggi badan dalam meter kuadrat">
+						<span>BMI</span>
+						<span>=</span>
+						<span class="fraction">
+							<span>Berat (kg)</span>
+							<span>Tinggi (m)²</span>
+						</span>
+					</div>
+					<p>Contoh: berat 60 kg dengan tinggi 1,70 m menghasilkan BMI sekitar 20,8, yang termasuk kategori normal.</p>
+				</article>
+
+				<article class="info-card">
+					<span class="info-label">Kategori</span>
+					<h3>Kategori BMI orang dewasa</h3>
+					<ul class="category-list">
+						<li><span class="category-dot dot-under"></span>Kurang<strong>&lt; 18,5</strong></li>
+						<li><span class="category-dot dot-normal"></span>Normal<strong>18,5 – 24,9</strong></li>
+						<li><span class="category-dot dot-over"></span>Berlebih<strong>25,0 – 29,9</strong></li>
+						<li><span class="category-dot dot-obese"></span>Obesitas<strong>≥ 30,0</strong></li>
+					</ul>
+				</article>
+
+				<article class="info-card info-card-accent">
+					<span class="info-label">Catatan</span>
+					<h3>Bukan diagnosis medis</h3>
+					<p>BMI tidak membedakan massa otot dan lemak, sehingga kurang akurat untuk atlet, ibu hamil, anak-anak, dan lansia. Gunakan hasilnya sebagai gambaran awal, lalu konsultasikan kondisi kesehatanmu dengan tenaga medis.</p>
+				</article>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<p><strong>BMI Care</strong> · Tugas PAVBW Pertemuan 11</p>
+			<p>Dibuat dengan HTML, CSS, dan JavaScript.</p>
+		</footer>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

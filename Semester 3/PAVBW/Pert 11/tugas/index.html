@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Kalkulator BMI</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="container">
+		<h1>Kalkulator BMI</h1>
+		<p class="deskripsi">Hitung Body Mass Index (BMI) kamu dengan cepat.</p>
+
+		<label for="nama">Nama</label>
+		<input type="text" id="nama" placeholder="Masukkan nama">
+
+		<label for="berat">Berat Badan (kg)</label>
+		<input type="number" id="berat" placeholder="Contoh: 60">
+
+		<label for="tinggi">Tinggi Badan (cm)</label>
+		<input type="number" id="tinggi" placeholder="Contoh: 170">
+
+		<button onclick="hitungBMI()">Hitung BMI</button>
+
+		<div id="hasil" class="hasil" hidden></div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
