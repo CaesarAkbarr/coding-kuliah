@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Jam Alarm</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main id="container">
+		<h1>Jam Alarm</h1>
+
+		<section class="waktu" aria-label="Waktu saat ini">
+			<time id="liveJam">--:--:--</time>
+			<time id="liveTanggal">Memuat tanggal...</time>
+		</section>
+
+		<form id="formAlarm">
+			<div class="field">
+				<label for="iJam">Jam berapa?</label>
+				<input type="time" id="iJam" required>
+			</div>
+			<div class="field">
+				<label for="iNama">Nama alarmnya</label>
+				<input type="text" id="iNama" placeholder="Contoh: Bangun tidur" maxlength="50" pattern=".*\S.*" title="Nama alarm tidak boleh kosong." required>
+			</div>
+			<button type="submit" id="submit">Tambah</button>
+		</form>
+
+		<h2>Daftar Alarm</h2>
+		<div class="tabel-wrapper">
+			<table id="daftarAlarm">
+				<thead>
+					<tr>
+						<th scope="col">No</th>
+						<th scope="col">Jam</th>
+						<th scope="col">Alarm</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="kosong">
+						<td colspan="3">Kosong nih.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</main>
+
+	<script src="app.js"></script>
+</body>
+</html>
